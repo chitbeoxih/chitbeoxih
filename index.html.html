@@ -1,0 +1,117 @@
+\<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026 🎆</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#000;
+}
+canvas{display:block}
+
+/* màn hình bật nhạc */
+#start{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:26px;
+  font-family:sans-serif;
+  cursor:pointer;
+  z-index:10;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+🎆 Happy New Year 2026 🎆<br><br>
+👉 Chạm để bật nhạc 🎶
+</div>
+
+<canvas id="c"></canvas>
+
+<!-- NHẠC NỀN -->
+<audio id="bgm" loop>
+  <source src="nhactet.mp4" type="audio/mp4">
+</audio>
+
+<script>
+/* ========= AUDIO ========= */
+const bgm = document.getElementById("bgm");
+bgm.volume = 1.0;
+
+document.getElementById("start").addEventListener("click", ()=>{
+  bgm.play().catch(()=>{});
+  document.getElementById("start").remove();
+});
+
+/* ========= CANVAS ========= */
+const c = document.getElementById("c");
+const ctx = c.getContext("2d");
+
+function resize(){
+  c.width = innerWidth;
+  c.height = innerHeight;
+}
+resize();
+window.onresize = resize;
+
+/* ===== NỀN ===== */
+function background(){
+  const g = ctx.createLinearGradient(0,0,0,c.height);
+  g.addColorStop(0,"#3a3f9d");
+  g.addColorStop(0.5,"#6a5acd");
+  g.addColorStop(1,"#0b1c33");
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,c.width,c.height);
+}
+
+/* ===== TRĂNG ===== */
+function moon(){
+  const x = c.width*0.75;
+  const y = c.height*0.22;
+  const r = 100;
+
+  const glow = ctx.createRadialGradient(x,y,r,x,y,r*3);
+  glow.addColorStop(0,"rgba(255,255,255,0.9)");
+  glow.addColorStop(1,"rgba(255,255,255,0)");
+
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(x,y,r*3,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.fillStyle="#fff";
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+}
+
+/* ===== MÂY ===== */
+function cloud(x,y,s){
+  ctx.save();
+  ctx.filter="blur(8px)";
+  ctx.globalAlpha=0.85;
+  ctx.fillStyle="#f2c9a5";
+  ctx.beginPath();
+  ctx.arc(x,y,60*s,0,Math.PI*2);
+  ctx.arc(x+55*s,y-18*s,70*s,0,Math.PI*2);
+  ctx.arc(x+130*s,y,75*s,0,Math.PI*2);
+  ctx.arc(x+80*s,y+26*s,65*s,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+}
+
+let c
